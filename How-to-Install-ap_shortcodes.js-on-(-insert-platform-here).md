@@ -16,7 +16,9 @@ There's several ways to do this. You can edit a copy of the XML theme file you d
 
 ### Step 2: Add references to ap_shortcodes.js
 
-To use **ap_shortcodes.js** on Blogger, you'll want to add the below tags in the `<head>` of your HTML, so locate that in your theme. Be sure you're not adding it in between some conditional statements like `<b:if cond="blah blah">`, or it may not load properly on every page. 
+#### Option 1: CDN
+
+To use **ap_shortcodes.js** on Blogger, you'll want to add the below tags in the `<head>` of your HTML, so locate that in your theme. Be sure you're not adding it in between some conditional statements like `<b:if cond="blah blah">`, or it may not load properly on every page (or the desktop vs mobile sites). 
 
 ```HTML
     ...blahblahblahblah...
@@ -29,9 +31,13 @@ To use **ap_shortcodes.js** on Blogger, you'll want to add the below tags in the
     <b:skin ...blahblahblah....
 ```
 
-You'll be using a 3rd party CDN service that links directly to raw files on GitHub. Alternatively, you can simply download the files from the project site and paste them into your `<head>` tag the same way, updating the `src` and `href` tags appropriately. 
+You'll be using a 3rd party CDN service that links directly to raw files on GitHub. 
 
-One final option is to paste the contents of each file directly into the head. One note, however, is that you'll need to use commented-out `CDATA` tags inside `<script>` tags for the JavaScript (and possibly the CSS -- or just add it in the **Advanced** Theme settings menu). The reason? Your theme is actually XML and the JavaScript syntax "breaks" the XML.
+#### Option 2: Local Files
+
+You can simply download the **.js and .css** files from the project site, upload them to your web server, and paste the same code into your `<head>` tag, updating the `src` and `href` tags appropriately. 
+
+Alternatively, you can paste the contents of each file directly into the `<head>` between `<script>` and `<style>` tags. One note, however, is that with Blogger, you'll need to use commented-out `CDATA` tags inside these tags (for the CSS you could instead add it in the **Advanced** Theme settings menu). The reason? Your theme is actually XML and the JavaScript syntax "breaks" the XML.
 
 ```HTML
     ...blahblahblahblah...
@@ -42,6 +48,12 @@ One final option is to paste the contents of each file directly into the head. O
           // all your javascript here
       // ]]>
     </script>
+
+    <style>
+      // <[[CDATA
+          /* all your styles here */
+      // ]]>
+    </style>
 
     <b:skin ...blahblahblah....
 ```
@@ -58,6 +70,6 @@ At this point, you can be done and just start using the shortcodes in your actua
 
 * You can override the CSS with local styles in your `<head>` (below the `<link>` tag we pasted in).
 * If you aren't using the CDN links:
-** You can modify the CSS in those files
-** You can modify the JavaScript to change the HTML that's inserted
-** Create your own shortcodes (and share them back here, of course)!
+    * You can modify the CSS in those files
+    * You can modify the JavaScript to change the HTML that's inserted
+    * Create your own shortcodes (and share them back here, of course)!
